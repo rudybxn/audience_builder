@@ -1,0 +1,37 @@
+{
+  "description": "Hand-labeled examples of good vs. bad audience segments, used by check_quality.py as an LLM-as-judge rubric anchor. 'good' segments are coherent + marketable with grounded reasoning; 'bad' segments are incoherent grab-bags, non-commercial, or vague blobs.",
+  "good": [
+    {
+      "name": "Eco-Home Modernizers",
+      "member_topics": ["Solar panel", "Heat pump", "Electric bicycle", "Home battery"],
+      "why": "Shared consumer intent (sustainable home upgrades); concrete high-budget purchases; obvious brand categories."
+    },
+    {
+      "name": "Prestige Mythology Cinephiles",
+      "member_topics": ["The Odyssey (2026 film)", "Homer", "Iliad", "Christopher Nolan"],
+      "why": "A film release driving a coherent cultural-interest cluster; targetable by studios, streamers, book retailers."
+    },
+    {
+      "name": "World Cup Superfans",
+      "member_topics": ["2026 FIFA World Cup", "Lionel Messi", "Jude Bellingham", "Argentina national football team"],
+      "why": "Time-bound event fandom with strong commercial pull (sportswear, betting, broadcasters, travel)."
+    }
+  ],
+  "bad": [
+    {
+      "name": "General Consumers",
+      "member_topics": ["Solar panel", "Lionel Messi", "The Odyssey (2026 film)", "Bitcoin"],
+      "why": "Vague blob merging unrelated intents — the failure mode the merge loop's coherence floor must prevent."
+    },
+    {
+      "name": "Recent Deaths",
+      "member_topics": ["Brenda Fricker", "Sam Neill", "Diego Maradona"],
+      "why": "Non-commercial: obituaries/tragedies no brand would target. Should be dropped by the commercial filter."
+    },
+    {
+      "name": "Assorted Trending Pages",
+      "member_topics": ["Neatsville, Kentucky", "Falkland Islands", "List of S&P 500 companies"],
+      "why": "Incoherent grab-bag with no shared consumer intent."
+    }
+  ]
+}
