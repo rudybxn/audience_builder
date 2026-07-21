@@ -76,6 +76,11 @@ class Settings(BaseSettings):
     # Weekly views below which a page is treated as (near-)zero history -> net-new.
     net_new_baseline_max: int = Field(default=500, alias="NET_NEW_BASELINE_MAX")
     top_n_candidates: int = Field(default=80, alias="TOP_N_CANDIDATES")
+    # Perf cap: max per-article baseline network calls per run. Only the top-N
+    # volume-gate survivors (by weekly views) get a baseline fetch, so a cold week
+    # is bounded instead of making one throttled call per gated survivor. Keep it
+    # comfortably above TOP_N_CANDIDATES.
+    baseline_fetch_cap: int = Field(default=200, alias="BASELINE_FETCH_CAP")
 
     # ---- Clustering knobs (§6) --------------------------------------------
     embedding_model: str = Field(
