@@ -1,4 +1,4 @@
-"""LLM commercial-relevance filter (CLAUDE.md §7) — batched.
+"""LLM commercial-relevance filter  — batched.
 
 Classifies each trending topic as commercially targetable or not, dropping
 deaths, tragedies, and pure breaking-news no brand would target. Runs on the

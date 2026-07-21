@@ -5,15 +5,6 @@ adult content, obvious disambiguation titles, and a small denylist of perennial
 always-top articles. Separate from the *commercial* filter (§7), which is LLM
 judgment about targetability.
 
-Adult-content policy (validated against a live top-1000 sample — see README
-"tuning"): naive substring matching is WRONG. It would kill legitimate commercial
-titles that merely contain "xxx"/"sex":
-    XXXX_(beer), XXX_(Kendrick_Lamar_song), XXX_(film_series),
-    XXX:_Return_of_Xander_Cage, XXX_(2002_film), XXXTentacion (a musician)
-So we use a two-part rule that scored 9/9 recall with 0 false positives on the
-sample: a HIGH-PRECISION porn-term regex + an EXACT-MATCH set for the few
-ambiguous short titles. Steady-state adult noise the rules miss is caught anyway
-by the velocity gate (§5), since perennial porn pages don't spike.
 """
 
 from __future__ import annotations

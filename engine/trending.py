@@ -1,4 +1,4 @@
-"""Hybrid trending heuristic (CLAUDE.md §5) — DETERMINISTIC.
+"""Hybrid trending heuristic.
 
 The ``top`` endpoint returns *most-viewed*, not *trending*. Trending is velocity,
 which we compute here: weekly views vs a trailing baseline. Two gates (volume +
@@ -95,10 +95,16 @@ def detect_trending(
         ranked: list[TrendingCandidate] = []
         net_new: list[TrendingCandidate] = []
 
-        for article, week_views in survivors.items():
-            # 4) volume gate (cheap; do it before spending a baseline request).
-            if week_views < settings.v_floor:
-                continue
+        # 4) volume gate first (cheap, no network), THEN cap how many per-article
+        # baselines we fetch. Each baseline is a throttled network call; fetching
+        # one per gated survivor is hundreds of sequential calls on a cold week
+        # (minutes -> client timeouts). We take the top BASELINE_FETCH_CAP by
+        # weekly views (kept well above TOP_N_CANDIDATES so real contenders survive).
+        gated = [(a, v) for a, v in survivors.items() if v >= settings.v_floor]
+        gated.sort(key=lambda kv: kv[1], reverse=True)
+        evaluated = gated[: settings.baseline_fetch_cap]
+
+        for article, week_views in evaluated:
             # 3) trailing baseline for velocity.
             baseline_mean = client.baseline_weekly_mean(
                 article, start, settings.baseline_weeks

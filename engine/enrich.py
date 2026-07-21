@@ -1,4 +1,4 @@
-"""Short-description enrichment (CLAUDE.md §4, tier-1 — not optional).
+"""Short-description enrichment
 
 Titles alone produce mushy clusters ("Odyssey" vs "Odysseus" vs "Homer" look
 unrelated as bare tokens). We fetch a one-line description per candidate from the

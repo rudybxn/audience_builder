@@ -1,4 +1,4 @@
-"""LLM merge step (CLAUDE.md §8a) — guarded agentic loop.
+"""LLM merge step — guarded agentic loop.
 
 Input: the deterministic base topic clusters. Output: a smaller set of AUDIENCE
 segments, each grouping one or more topic clusters by shared consumer intent.

@@ -150,8 +150,9 @@ with col_left:
     st.subheader("Raw trending signal")
     if st.button("Load trending list", use_container_width=True):
         try:
-            with st.spinner("Fetching + scoring weekly velocity…"):
-                data = _post("/trending", timeout=180)
+            # A cold (uncached) week fetches many throttled baselines — allow time.
+            with st.spinner("Fetching + scoring weekly velocity… (a new week can take a minute)"):
+                data = _post("/trending", timeout=600)
             st.session_state["trending"] = data
         except Exception as exc:  # noqa: BLE001
             st.error(f"Trending request failed: {exc}")
@@ -173,11 +174,8 @@ with col_left:
             for c in data["candidates"]
         ]
         st.dataframe(rows, use_container_width=True, hide_index=True, height=520)
-
-        if data["newly_emerging"]:
-            with st.expander(f"🌱 Newly emerging ({len(data['newly_emerging'])})"):
-                for c in data["newly_emerging"]:
-                    st.write(f"- **{c['title']}** — {c['week_views']:,} views (near-zero history)")
+        # Note: the "Newly emerging" (net-new) bucket is rendered once, under the
+        # portfolio panel on the right, to avoid showing the same list in both columns.
 
 # ---- Right: portfolio (LLM pipeline) --------------------------------------
 with col_right:
@@ -188,6 +186,13 @@ with col_right:
             with st.spinner("Mining audiences (this calls the LLM a few times)…"):
                 pf = _post("/portfolio", timeout=600)
             st.session_state["portfolio"] = pf
+            # The pipeline just ran (and cached) trending for this same week, so
+            # refresh the left panel too — keeps the week/survivor text and the
+            # topic list in sync with the portfolio. Cache-warm, so this is fast.
+            try:
+                st.session_state["trending"] = _post("/trending", timeout=600)
+            except Exception:  # noqa: BLE001
+                pass
         except Exception as exc:  # noqa: BLE001
             st.error(f"Portfolio request failed: {exc}")
 

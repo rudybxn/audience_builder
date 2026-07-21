@@ -1,4 +1,4 @@
-"""Embeddings + agglomerative clustering (CLAUDE.md §6) — DETERMINISTIC base grouping.
+"""Embeddings + agglomerative clustering  — DETERMINISTIC base grouping.
 
 Pipeline: embed(title + short_description) → L2-normalize → AgglomerativeClustering
 (metric='cosine', linkage='average', distance_threshold=T, n_clusters=None) →

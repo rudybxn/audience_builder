@@ -1,6 +1,6 @@
 """Wikimedia Pageviews API wrapper.
 
-Responsibilities (CLAUDE.md §4):
+Responsibilities :
   * one shared httpx client with the MANDATORY ``User-Agent``,
   * an on-disk JSON response cache (so demos are reproducible and we never
     strain the API — repeated runs hit disk, not the network),
